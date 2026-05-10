@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Barbearia Prime</title>
+
+
+  <link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+  >
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css"
+  />
+
+
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+  <div class="background"></div>
+
+  <div class="container">
+
+    <!-- HERO -->
+
+    <header class="hero">
+
+      <div class="hero-content">
+
+        <span class="tag">
+          BARBEARIA PREMIUM
+        </span>
+
+        <h1>
+          Seu horário.<br>
+          Seu estilo.
+        </h1>
+
+        <p>
+          Agende cortes e serviços de forma rápida,
+          moderna e profissional.
+        </p>
+
+      </div>
+
+    </header>
+
+
+    <div class="grid">
+
+
+      <div>
+
+        <!-- SERVIÇO -->
+
+        <section class="card">
+
+          <h2>Serviço</h2>
+
+          <select id="servico"></select>
+
+        </section>
+
+        <!-- DATA -->
+
+        <section class="card">
+
+          <h2>Data</h2>
+
+          <input
+            type="text"
+            id="data"
+            placeholder="Selecione uma data"
+          >
+
+          <button onclick="buscarHorarios()">
+            Buscar horários
+          </button>
+
+        </section>
+
+      </div>
+
+
+      <div>
+
+
+        <section class="card">
+
+          <div class="titulo-linha">
+
+            <h2>Horários</h2>
+
+            <span>
+              08:00 - 18:00
+            </span>
+
+          </div>
+
+          <div id="horarios"></div>
+
+        </section>
+
+        <!-- FINALIZAR -->
+
+        <section class="card">
+
+          <h2>Finalizar</h2>
+
+          <input
+            type="text"
+            id="cliente"
+            placeholder="Seu nome"
+          >
+
+          <input
+            type="text"
+            id="dataHora"
+            readonly
+            placeholder="Horário selecionado"
+          >
+
+          <button onclick="agendar()">
+            Confirmar Agendamento
+          </button>
+
+        </section>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+
+  <script src="https://npmcdn.com/flatpickr/dist/l10n/pt.js"></script>
+
+
+  <script src="script.js"></script>
+
+</body>
+</html>
