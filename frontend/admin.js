@@ -1,91 +1,138 @@
 const API = 'http://localhost:3010';
 
 carregarAgendamentos();
+carregarServicos();
+
+/* =========================
+   AGENDAMENTOS
+========================= */
 
 async function carregarAgendamentos() {
-
-  const tbody =
-    document.getElementById(
-      'listaAgendamentos'
-    );
-
-  tbody.innerHTML =
-    `<tr><td colspan="5">Carregando...</td></tr>`;
 
   try {
 
     const resposta =
-      await fetch(`${API}/agendamentos`);
+      await fetch(
+        `${API}/agendamentos`
+      );
 
     const agendamentos =
       await resposta.json();
 
-    tbody.innerHTML = '';
+    const lista =
+      document.getElementById(
+        'listaAgendamentos'
+      );
+
+    lista.innerHTML = '';
+
+    let concluidos = 0;
 
     let faturamento = 0;
 
+    document.getElementById(
+      'totalAgendamentos'
+    ).innerText =
+      agendamentos.length;
+
     agendamentos.forEach(ag => {
 
-      faturamento += ag.preco || 0;
+      if (
+        ag.status === 'concluido'
+      ) {
 
-      const tr =
-        document.createElement('tr');
+        concluidos++;
+
+        faturamento +=
+          Number(ag.preco) || 0;
+      }
 
       const data =
         new Date(
           ag.data_hora
-        ).toLocaleString('pt-BR');
+        ).toLocaleString(
+          'pt-BR',
+          {
+            dateStyle: 'short',
+            timeStyle: 'short'
+          }
+        );
 
-      tr.innerHTML = `
-        <td>${ag.cliente}</td>
+      lista.innerHTML += `
 
-        <td>${ag.servico}</td>
+        <div class="agendamento">
 
-        <td>${data}</td>
+          <div>
 
-        <td>
-          <span class="
-            status-${ag.status}
-          ">
-            ${ag.status}
-          </span>
-        </td>
+            <h3>
+              ${ag.cliente}
+            </h3>
 
-        <td>
+            <p>
+              ${ag.servico}
+            </p>
 
-          <div class="acoes">
+            <p>
+              ${data}
+            </p>
+
+            <span
+              class="
+                status
+                ${ag.status}
+              "
+            >
+              ${ag.status}
+            </span>
+
+          </div>
+
+          <div class="servico-acoes">
 
             <button
               class="btn-editar"
-              onclick="editarAgendamento(${ag.id})"
+              onclick="
+                editarAgendamento(
+                  ${ag.id}
+                )
+              "
             >
               Editar
             </button>
 
             <button
+              class="btn-concluir"
+              onclick="
+                concluirAgendamento(
+                  ${ag.id}
+                )
+              "
+            >
+              Concluir
+            </button>
+
+            <button
               class="btn-excluir"
-              onclick="excluirAgendamento(${ag.id})"
+              onclick="
+                excluirAgendamento(
+                  ${ag.id}
+                )
+              "
             >
               Excluir
             </button>
 
           </div>
 
-        </td>
-      `;
+        </div>
 
-      tbody.appendChild(tr);
+      `;
     });
 
     document.getElementById(
-      'totalHoje'
+      'totalConcluidos'
     ).innerText =
-      agendamentos.length;
-
-    document.getElementById(
-      'totalSemana'
-    ).innerText =
-      agendamentos.length;
+      concluidos;
 
     document.getElementById(
       'faturamento'
@@ -95,10 +142,78 @@ async function carregarAgendamentos() {
   } catch (erro) {
 
     console.log(erro);
+
+    alert(
+      'Erro ao carregar agendamentos'
+    );
   }
 }
 
-/* EDITAR */
+/* =========================
+   CONCLUIR
+========================= */
+
+async function concluirAgendamento(id) {
+
+  try {
+
+    await fetch(
+      `${API}/agendamentos/${id}/status`,
+      {
+        method: 'PUT',
+
+        headers: {
+          'Content-Type':
+            'application/json'
+        },
+
+        body: JSON.stringify({
+          status: 'concluido'
+        })
+      }
+    );
+
+    carregarAgendamentos();
+
+  } catch (erro) {
+
+    console.log(erro);
+  }
+}
+
+/* =========================
+   EXCLUIR
+========================= */
+
+async function excluirAgendamento(id) {
+
+  const confirmar =
+    confirm(
+      'Excluir agendamento?'
+    );
+
+  if (!confirmar) return;
+
+  try {
+
+    await fetch(
+      `${API}/agendamentos/${id}`,
+      {
+        method: 'DELETE'
+      }
+    );
+
+    carregarAgendamentos();
+
+  } catch (erro) {
+
+    console.log(erro);
+  }
+}
+
+/* =========================
+   EDITAR AGENDAMENTO
+========================= */
 
 async function editarAgendamento(id) {
 
@@ -127,7 +242,8 @@ async function editarAgendamento(id) {
         method: 'PUT',
 
         headers: {
-          'Content-Type': 'application/json'
+          'Content-Type':
+            'application/json'
         },
 
         body: JSON.stringify({
@@ -148,13 +264,248 @@ async function editarAgendamento(id) {
   }
 }
 
-/* EXCLUIR */
+/* =========================
+   SERVIÇOS
+========================= */
 
-async function excluirAgendamento(id) {
+async function carregarServicos() {
+
+  try {
+
+    const resposta =
+      await fetch(
+        `${API}/servicos`
+      );
+
+    const servicos =
+      await resposta.json();
+
+    const lista =
+      document.getElementById(
+        'listaServicos'
+      );
+
+    lista.innerHTML = '';
+
+    servicos.forEach(servico => {
+
+      lista.innerHTML += `
+
+        <div class="servico-item">
+
+          <div class="servico-info">
+
+            <h3>
+              ${servico.nome}
+            </h3>
+
+            <p>
+              ${servico.duracao} min •
+              R$ ${servico.preco}
+            </p>
+
+          </div>
+
+          <div class="servico-acoes">
+
+            <button
+              class="btn-editar"
+              onclick="
+                editarServico(
+                  ${servico.id},
+                  '${servico.nome}',
+                  ${servico.duracao},
+                  ${servico.preco}
+                )
+              "
+            >
+              Editar
+            </button>
+
+            <button
+              class="btn-excluir"
+              onclick="
+                excluirServico(
+                  ${servico.id}
+                )
+              "
+            >
+              Excluir
+            </button>
+
+          </div>
+
+        </div>
+
+      `;
+    });
+
+  } catch (erro) {
+
+    console.log(erro);
+
+    alert('Erro ao carregar serviços');
+  }
+}
+
+/* =========================
+   CRIAR SERVIÇO
+========================= */
+
+async function criarServico() {
+
+  const nome =
+    document.getElementById(
+      'novoServico'
+    ).value;
+
+  const duracao =
+    Number(
+      document.getElementById(
+        'novaDuracao'
+      ).value
+    );
+
+  const preco =
+    Number(
+      document.getElementById(
+        'novoPreco'
+      ).value
+    );
+
+  if (
+    !nome ||
+    !duracao ||
+    !preco
+  ) {
+
+    alert(
+      'Preencha todos os campos'
+    );
+
+    return;
+  }
+
+  try {
+
+    await fetch(
+      `${API}/servicos`,
+      {
+        method: 'POST',
+
+        headers: {
+          'Content-Type':
+            'application/json'
+        },
+
+        body: JSON.stringify({
+          nome,
+          duracao,
+          preco
+        })
+      }
+    );
+
+    document.getElementById(
+      'novoServico'
+    ).value = '';
+
+    document.getElementById(
+      'novaDuracao'
+    ).value = '';
+
+    document.getElementById(
+      'novoPreco'
+    ).value = '';
+
+    carregarServicos();
+
+  } catch (erro) {
+
+    console.log(erro);
+
+    alert(
+      'Erro ao criar serviço'
+    );
+  }
+}
+
+/* =========================
+   EDITAR SERVIÇO
+========================= */
+
+async function editarServico(
+  id,
+  nomeAtual,
+  duracaoAtual,
+  precoAtual
+) {
+
+  const nome =
+    prompt(
+      'Nome do serviço',
+      nomeAtual
+    );
+
+  if (!nome) return;
+
+  const duracao =
+    prompt(
+      'Duração',
+      duracaoAtual
+    );
+
+  if (!duracao) return;
+
+  const preco =
+    prompt(
+      'Preço',
+      precoAtual
+    );
+
+  if (!preco) return;
+
+  try {
+
+    await fetch(
+      `${API}/servicos/${id}`,
+      {
+        method: 'PUT',
+
+        headers: {
+          'Content-Type':
+            'application/json'
+        },
+
+        body: JSON.stringify({
+          nome,
+          duracao,
+          preco
+        })
+      }
+    );
+
+    carregarServicos();
+
+  } catch (erro) {
+
+    console.log(erro);
+
+    alert(
+      'Erro ao editar'
+    );
+  }
+}
+
+/* =========================
+   EXCLUIR SERVIÇO
+========================= */
+
+async function excluirServico(id) {
 
   const confirmar =
     confirm(
-      'Deseja excluir este agendamento?'
+      'Excluir serviço?'
     );
 
   if (!confirmar) return;
@@ -162,18 +513,20 @@ async function excluirAgendamento(id) {
   try {
 
     await fetch(
-      `${API}/agendamentos/${id}`,
+      `${API}/servicos/${id}`,
       {
         method: 'DELETE'
       }
     );
 
-    carregarAgendamentos();
+    carregarServicos();
 
   } catch (erro) {
 
     console.log(erro);
 
-    alert('Erro ao excluir');
+    alert(
+      'Erro ao excluir'
+    );
   }
 }

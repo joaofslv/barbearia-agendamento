@@ -11,7 +11,7 @@
 
   <title>Barbearia Prime</title>
 
-  <!-- FONTES -->
+  <!-- FONT -->
 
   <link
     rel="preconnect"
@@ -25,9 +25,9 @@
   >
 
   <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Poppins:wght@300;400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
     rel="stylesheet"
-  />
+  >
 
   <!-- FLATPICKR -->
 
@@ -38,170 +38,157 @@
 
   <!-- CSS -->
 
-  <link rel="stylesheet" href="style.css">
+  <link
+    rel="stylesheet"
+    href="style.css"
+  >
 
 </head>
 
 <body>
 
+  <div class="background"></div>
+
   <div class="container">
 
-    <!-- HEADER -->
+    <!-- HERO -->
 
-    <header class="topbar">
+    <header class="hero">
 
-      <div class="logo">
+      <div class="hero-content">
 
-        <div class="logo-icon">
-          ✂
-        </div>
+        <span class="tag">
+          BARBEARIA PREMIUM
+        </span>
 
-        <h2>Agendamento de Barbearia</h2>
+        <h1>
+          Seu horário.<br>
+          Seu estilo.
+        </h1>
 
-      </div>
+        <p>
+          Agende cortes e serviços de forma rápida,
+          moderna e profissional.
+        </p>
 
-      <div class="status">
-        ● Aberto agora • Seg–Sáb
       </div>
 
     </header>
 
-    <!-- HERO -->
+    <!-- GRID -->
 
-    <section class="hero">
+    <div class="grid">
 
-      <h1>
-        horário ideal
-      </h1>
+      <!-- ESQUERDA -->
 
-      <p>
-        Escolha o serviço, selecione uma data
-        e confirme em segundos.
-      </p>
+      <div>
 
-    </section>
+        <!-- SERVIÇO E DATA -->
 
-    <!-- SERVIÇO E DATA -->
+        <section class="card">
 
-    <section class="section">
+          <span>
+            01 Serviço e data
+          </span>
 
-      <div class="section-label">
-        <span>01</span> Serviço e data
-      </div>
+          <h2>
+            Escolha seu serviço
+          </h2>
 
-      <div class="form-row">
+          <p>
+            Escolha o serviço, selecione uma data e confirme em segundos.
+          </p>
 
-        <!-- SERVIÇOS -->
+          <select id="servico"></select>
 
-        <select id="servico"></select>
+          <input
+            type="text"
+            id="data"
+            placeholder="Selecione uma data"
+          >
 
-        <!-- DATA -->
+          <button onclick="buscarHorarios()">
+            Buscar horários
+          </button>
 
-        <input
-          type="text"
-          id="data"
-          placeholder="Selecione a data"
-        >
-
-      </div>
-
-      <!-- BOTÃO -->
-
-      <button
-        class="main-btn"
-        onclick="buscarHorarios()"
-      >
-        Ver horários disponíveis
-      </button>
-
-      <!-- INFO -->
-
-      <div class="info">
-        ⏱ Atendimento rápido e profissional
-      </div>
-
-    </section>
-
-    <!-- HORÁRIOS -->
-
-    <section class="section">
-
-      <div class="horarios-topo">
-
-        <div>
-
-          <div class="section-label">
-            <span>02</span> Horários disponíveis
-          </div>
-
-        </div>
-
-        <!-- LEGENDA -->
-
-        <div class="legenda">
-
-          <div>
-            <span class="bolinha livre"></span>
-            Livre
-          </div>
-
-          <div>
-            <span class="bolinha selecionado-bolinha"></span>
-            Selecionado
-          </div>
-
-          <div>
-            <span class="bolinha ocupado"></span>
-            Ocupado
-          </div>
-
-        </div>
+        </section>
 
       </div>
 
-      <!-- GRID DE HORÁRIOS -->
+      <!-- DIREITA -->
 
-      <div id="horarios"></div>
+      <div>
 
-    </section>
+        <!-- HORÁRIOS -->
 
-    <!-- FINALIZAR -->
+        <section class="card">
 
-    <section class="finalizar">
+          <div class="titulo-linha">
 
-      <!-- CLIENTE -->
+            <div>
 
-      <input
-        type="text"
-        id="cliente"
-        placeholder="Seu nome"
-      >
+              <span>
+                02 Horários disponíveis
+              </span>
 
-      <!-- HORÁRIO -->
+              <h2>
+                Escolha um horário
+              </h2>
 
-      <input
-        type="text"
-        id="dataHora"
-        readonly
-        placeholder="Horário selecionado"
-      >
+            </div>
 
-      <!-- BOTÃO -->
+            <span>
+              08:00 - 18:00
+            </span>
 
-      <button
-        class="main-btn"
-        onclick="agendar()"
-      >
-        Confirmar agendamento
-      </button>
+          </div>
 
-    </section>
+          <p>
+            ⏱ Atendimento rápido e profissional
+          </p>
 
-    <!-- FOOTER -->
+          <div id="horarios"></div>
 
-    <footer class="footer">
-      © 2026 Barbearia • Agendamento Online
-    </footer>
+        </section>
+
+        <!-- FINALIZAR -->
+
+        <section class="card">
+
+          <span>
+            03 Finalizar
+          </span>
+
+          <h2>
+            Confirmar agendamento
+          </h2>
+
+          <p>
+            Finalize seu horário com segurança e praticidade.
+          </p>
+
+          <input
+            type="text"
+            id="cliente"
+            placeholder="Seu nome"
+          >
+
+          <input
+            type="text"
+            id="dataHora"
+            readonly
+            placeholder="Horário selecionado"
+          >
+
+          <button onclick="agendar()">
+            Confirmar Agendamento
+          </button>
+
+        </section>
+
+      </div>
+
+    </div>
 
   </div>
 

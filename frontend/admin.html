@@ -9,7 +9,9 @@
     content="width=device-width, initial-scale=1.0"
   >
 
-  <title>Painel Admin</title>
+  <title>
+    Painel Admin • Barbearia
+  </title>
 
   <link
     rel="preconnect"
@@ -23,112 +25,155 @@
   >
 
   <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Poppins:wght@300;400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
     rel="stylesheet"
   >
 
-  <link rel="stylesheet" href="admin.css">
+  <link
+    rel="stylesheet"
+    href="admin.css"
+  >
 
 </head>
 
 <body>
 
+  <div class="background"></div>
+
   <div class="container">
 
-    <header class="topbar">
+    <!-- HERO -->
 
-      <div>
+    <header class="hero">
 
-        <span class="tag">
-          PAINEL ADMIN
-        </span>
+      <span class="tag">
+        PAINEL ADMINISTRATIVO
+      </span>
 
-        <h1>
-          Agenda do barbeiro
-        </h1>
+      <h1>
+        Gestão da Barbearia
+      </h1>
 
-      </div>
-
-      <div class="status">
-        ● Online
-      </div>
+      <p>
+        Controle agendamentos,
+        serviços, faturamento e clientes.
+      </p>
 
     </header>
 
-    <section class="cards">
+    <!-- DASHBOARD -->
 
-      <div class="card-info">
+    <section class="dashboard">
 
-        <span>Hoje</span>
+      <div class="dash-card">
 
-        <h2 id="totalHoje">0</h2>
+        <span>
+          Agendamentos
+        </span>
 
-        <p>Agendamentos</p>
-
-      </div>
-
-      <div class="card-info">
-
-        <span>Semana</span>
-
-        <h2 id="totalSemana">0</h2>
-
-        <p>Clientes</p>
+        <h2 id="totalAgendamentos">
+          0
+        </h2>
 
       </div>
 
-      <div class="card-info">
+      <div class="dash-card">
 
-        <span>Faturamento</span>
+        <span>
+          Concluídos
+        </span>
 
-        <h2 id="faturamento">R$ 0</h2>
+        <h2 id="totalConcluidos">
+          0
+        </h2>
 
-        <p>Estimado</p>
+      </div>
+
+      <div class="dash-card">
+
+        <span>
+          Faturamento
+        </span>
+
+        <h2 id="faturamento">
+          R$ 0
+        </h2>
 
       </div>
 
     </section>
 
-    <section class="filtro">
+    <!-- SERVIÇOS -->
 
-      <input
-        type="date"
-        id="filtroData"
-      >
+    <section class="card">
 
-      <button onclick="carregarAgendamentos()">
-        Buscar
-      </button>
+      <div class="topo-card">
+
+        <div>
+
+          <span class="mini-tag">
+            GERENCIAMENTO
+          </span>
+
+          <h2>
+            Serviços
+          </h2>
+
+        </div>
+
+      </div>
+
+      <div class="servico-form">
+
+        <input
+          type="text"
+          id="novoServico"
+          placeholder="Nome do serviço"
+        >
+
+        <input
+          type="number"
+          id="novaDuracao"
+          placeholder="Duração (min)"
+        >
+
+        <input
+          type="number"
+          id="novoPreco"
+          placeholder="Preço"
+        >
+
+        <button onclick="criarServico()">
+          Adicionar Serviço
+        </button>
+
+      </div>
+
+      <div id="listaServicos"></div>
 
     </section>
 
-    <section class="tabela-box">
+    <!-- AGENDAMENTOS -->
 
-      <table>
+    <section class="card">
 
-        <thead>
+      <div class="topo-card">
 
-          <tr>
+        <div>
 
-            <th>Cliente</th>
+          <span class="mini-tag">
+            CLIENTES
+          </span>
 
-            <th>Serviço</th>
+          <h2>
+            Agendamentos
+          </h2>
 
-            <th>Horário</th>
+        </div>
 
-            <th>Status</th>
+      </div>
 
-            <th>Ações</th>
-
-          </tr>
-
-        </thead>
-
-        <tbody id="listaAgendamentos">
-
-        </tbody>
-
-      </table>
+      <div id="listaAgendamentos"></div>
 
     </section>
 
