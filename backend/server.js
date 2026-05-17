@@ -53,18 +53,15 @@ app.get('/disponibilidade', async (req, res) => {
       });
     }
 
-    /* =========================
-       BUSCAR SERVIÇO
-    ========================= */
-
-    const servicoResultado = await pool.query(
-      `
-      SELECT *
-      FROM servicos
-      WHERE id = $1
-      `,
-      [servicoId]
-    );
+    const servicoResultado =
+      await pool.query(
+        `
+        SELECT *
+        FROM servicos
+        WHERE id = $1
+        `,
+        [servicoId]
+      );
 
     const servico =
       servicoResultado.rows[0];
@@ -75,10 +72,6 @@ app.get('/disponibilidade', async (req, res) => {
         erro: 'Serviço não encontrado'
       });
     }
-
-    /* =========================
-       HORÁRIOS BASE
-    ========================= */
 
     const horariosBase = [
 
@@ -93,10 +86,6 @@ app.get('/disponibilidade', async (req, res) => {
       '17:00'
     ];
 
-    /* =========================
-       AGENDAMENTOS DO DIA
-    ========================= */
-
     const agendamentosResultado =
       await pool.query(
         `
@@ -109,10 +98,6 @@ app.get('/disponibilidade', async (req, res) => {
 
     const agendamentos =
       agendamentosResultado.rows;
-
-    /* =========================
-       FILTRAR HORÁRIOS
-    ========================= */
 
     const horariosDisponiveis =
       horariosBase.filter(horario => {
@@ -184,10 +169,6 @@ app.post('/agendamentos', async (req, res) => {
       });
     }
 
-    /* =========================
-       BUSCAR SERVIÇO
-    ========================= */
-
     const servicoResultado =
       await pool.query(
         `
@@ -207,10 +188,6 @@ app.post('/agendamentos', async (req, res) => {
         erro: 'Serviço não encontrado'
       });
     }
-
-    /* =========================
-       VERIFICAR CONFLITO
-    ========================= */
 
     const data =
       dataHora.split('T')[0];
@@ -262,10 +239,6 @@ app.post('/agendamentos', async (req, res) => {
       });
     }
 
-    /* =========================
-       SALVAR
-    ========================= */
-
     const resultado =
       await pool.query(
         `
@@ -274,10 +247,11 @@ app.post('/agendamentos', async (req, res) => {
           cliente,
           servico_id,
           data_hora,
-          duracao
+          duracao,
+          status
         )
 
-        VALUES ($1, $2, $3, $4)
+        VALUES ($1, $2, $3, $4, $5)
 
         RETURNING *
         `,
@@ -285,7 +259,8 @@ app.post('/agendamentos', async (req, res) => {
           cliente,
           servicoId,
           dataHora,
-          servico.duracao
+          servico.duracao,
+          'agendado'
         ]
       );
 
@@ -319,7 +294,10 @@ app.get('/agendamentos', async (req, res) => {
           a.cliente,
           a.data_hora,
           a.duracao,
-          s.nome AS servico
+          a.status,
+
+          s.nome AS servico,
+          s.preco
 
         FROM agendamentos a
 
@@ -342,12 +320,227 @@ app.get('/agendamentos', async (req, res) => {
 });
 
 /* =========================
+   EDITAR AGENDAMENTO
+========================= */
+
+app.put('/agendamentos/:id', async (req, res) => {
+
+  try {
+
+    const { id } = req.params;
+
+    const {
+      cliente,
+      dataHora,
+      status
+    } = req.body;
+
+    const resultado =
+      await pool.query(
+        `
+        UPDATE agendamentos
+
+        SET
+          cliente = $1,
+          data_hora = $2,
+          status = $3
+
+        WHERE id = $4
+
+        RETURNING *
+        `,
+        [
+          cliente,
+          dataHora,
+          status,
+          id
+        ]
+      );
+
+    res.json({
+      mensagem: 'Atualizado',
+      agendamento: resultado.rows[0]
+    });
+
+  } catch (erro) {
+
+    console.log(erro);
+
+    res.status(500).json({
+      erro: 'Erro ao editar'
+    });
+  }
+});
+/* =========================
+   EXCLUIR AGENDAMENTO
+========================= */
+
+app.delete('/agendamentos/:id', async (req, res) => {
+
+  try {
+
+    const { id } = req.params;
+
+    await pool.query(
+      `
+      DELETE FROM agendamentos
+      WHERE id = $1
+      `,
+      [id]
+    );
+
+    res.json({
+      mensagem: 'Agendamento excluído'
+    });
+
+  } catch (erro) {
+
+    console.log(erro);
+
+    res.status(500).json({
+      erro: 'Erro ao excluir'
+    });
+  }
+});
+/* =========================
+   CRIAR SERVIÇO
+========================= */
+
+app.post('/servicos', async (req, res) => {
+
+  try {
+
+    const {
+      nome,
+      duracao,
+      preco
+    } = req.body;
+
+    const resultado =
+      await pool.query(
+        `
+        INSERT INTO servicos
+        (
+          nome,
+          duracao,
+          preco
+        )
+
+        VALUES ($1, $2, $3)
+
+        RETURNING *
+        `,
+        [
+          nome,
+          duracao,
+          preco
+        ]
+      );
+
+    res.status(201).json(
+      resultado.rows[0]
+    );
+
+  } catch (erro) {
+
+    console.log(erro);
+
+    res.status(500).json({
+      erro: 'Erro ao criar serviço'
+    });
+  }
+});
+/* =========================
+   EDITAR SERVIÇO
+========================= */
+
+app.put('/servicos/:id', async (req, res) => {
+
+  try {
+
+    const { id } = req.params;
+
+    const {
+      nome,
+      duracao,
+      preco
+    } = req.body;
+
+    const resultado =
+      await pool.query(
+        `
+        UPDATE servicos
+
+        SET
+          nome = $1,
+          duracao = $2,
+          preco = $3
+
+        WHERE id = $4
+
+        RETURNING *
+        `,
+        [
+          nome,
+          duracao,
+          preco,
+          id
+        ]
+      );
+
+    res.json(
+      resultado.rows[0]
+    );
+
+  } catch (erro) {
+
+    console.log(erro);
+
+    res.status(500).json({
+      erro: 'Erro ao editar serviço'
+    });
+  }
+});
+/* =========================
+   EXCLUIR SERVIÇO
+========================= */
+
+app.delete('/servicos/:id', async (req, res) => {
+
+  try {
+
+    const { id } = req.params;
+
+    await pool.query(
+      `
+      DELETE FROM servicos
+      WHERE id = $1
+      `,
+      [id]
+    );
+
+    res.json({
+      mensagem: 'Serviço excluído'
+    });
+
+  } catch (erro) {
+
+    console.log(erro);
+
+    res.status(500).json({
+      erro: 'Erro ao excluir serviço'
+    });
+  }
+});
+
+/* =========================
    SERVIDOR
 ========================= */
 
 app.listen(3010, () => {
 
   console.log(`
- Servidor rodando http://localhost:3010
+Servidor rodando:
+http://localhost:3010
   `);
 });

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Painel Admin</title>
+
+  <link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+  >
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="admin.css">
+
+</head>
+
+<body>
+
+  <div class="container">
+
+    <header class="topbar">
+
+      <div>
+
+        <span class="tag">
+          PAINEL ADMIN
+        </span>
+
+        <h1>
+          Agenda do barbeiro
+        </h1>
+
+      </div>
+
+      <div class="status">
+        ● Online
+      </div>
+
+    </header>
+
+    <section class="cards">
+
+      <div class="card-info">
+
+        <span>Hoje</span>
+
+        <h2 id="totalHoje">0</h2>
+
+        <p>Agendamentos</p>
+
+      </div>
+
+      <div class="card-info">
+
+        <span>Semana</span>
+
+        <h2 id="totalSemana">0</h2>
+
+        <p>Clientes</p>
+
+      </div>
+
+      <div class="card-info">
+
+        <span>Faturamento</span>
+
+        <h2 id="faturamento">R$ 0</h2>
+
+        <p>Estimado</p>
+
+      </div>
+
+    </section>
+
+    <section class="filtro">
+
+      <input
+        type="date"
+        id="filtroData"
+      >
+
+      <button onclick="carregarAgendamentos()">
+        Buscar
+      </button>
+
+    </section>
+
+    <section class="tabela-box">
+
+      <table>
+
+        <thead>
+
+          <tr>
+
+            <th>Cliente</th>
+
+            <th>Serviço</th>
+
+            <th>Horário</th>
+
+            <th>Status</th>
+
+            <th>Ações</th>
+
+          </tr>
+
+        </thead>
+
+        <tbody id="listaAgendamentos">
+
+        </tbody>
+
+      </table>
+
+    </section>
+
+  </div>
+
+  <script src="admin.js"></script>
+
+</body>
+</html>
